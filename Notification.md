@@ -47,12 +47,27 @@ public class SomeClass
 
 ### Create
 ```c#
-
+var request = new CreateRequest("name", "key", new Notifications
+{
+    Emails = new List<string> { "john.doe@bogus.tld", "jane.doe@bogus.tld" }
+});
+_client.Create(request);
 ```
 
 ### Update
 ```c#
+var template = new Template
+{
+    Notifications = new Notifications
+    {
+        Emails = new List<string> { "jane.doe@bogus.tld" }
+    }
+};
+var request = new UpdateRequest( "key", template);
+_client.Update(request);
 ```
+
 ### Delete
 ```c#
+_client.Delete("key");
 ```
