@@ -1,1 +1,1 @@
-> Configure and modify monitors.
+> Configure and-, modify monitors, and view monitor activity (telemetry events and alerts).
