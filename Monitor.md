@@ -66,7 +66,21 @@ public class SomeClass
 ```
 
 ### Create
+> When `"key"` is omitted from `new Monitor(MonitorType.Job, "name", "key")` the monitor will be created with a auto-generated key (`6` characters) based on the characters `abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ123456790`
 ```c#
+var monitor = new Monitor(MonitorType.Job, "name")
+{
+    Assertions = new List<string>
+    {
+        "job.completes every 60 minutes",
+        "metric.duration < 15min"
+    },
+    Platform = "SQL Maintenance Plan",
+    Schedule = "30 * * * *",
+    Timezone = "Europe/Stockholm",
+};
+var request = new CreateRequest(monitor);
+_client.Create(request);
 ```
 
 ### Update
