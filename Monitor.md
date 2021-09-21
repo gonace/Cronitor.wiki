@@ -1,1 +1,1 @@
-_TODO_
+> Configure and modify monitors.
