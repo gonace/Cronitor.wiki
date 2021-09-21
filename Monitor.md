@@ -66,7 +66,7 @@ public class SomeClass
 ```
 
 ### Create
-> When `"key"` is omitted from `new Monitor(MonitorType.Job, "name", "key")` the monitor will be created with a auto-generated key (`6` characters) based on the characters `abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ123456790`
+> When `"key"` is omitted from `new Monitor(MonitorType.Job, "name", "key")` the monitor will be created with a auto-generated key (`6` characters) based on the characters `abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ123456790` ( e.g. `VR7t6i`).
 ```c#
 var monitor = new Monitor(MonitorType.Job, "name")
 {
