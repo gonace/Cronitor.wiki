@@ -74,3 +74,9 @@ public class SomeClass
 ### Update
 
 ### Delete
+
+### Activities
+
+### Alerts
+
+### Pings
