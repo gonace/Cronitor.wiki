@@ -73,6 +73,50 @@ _client.Delete("key");
 ```
 
 ## Notifications
-```c#
+> Where and how you wish to be contacted when alerting is triggered. The following key/value pairs are all options, at least one of which must not be empty.
 
+```c#
+new Notifications
+{
+    Emails = new List<string>
+    {
+        "john.doe@bogus.tld", "jane.doe@bogus.tld"
+    },
+    Hipchat = new List<string>
+    {
+        "{webhook}"
+    },
+    MicrosoftTeams = new List<string>
+    {
+        "{webhook}"
+    },
+    Opsgenie = new List<string>
+    {
+        "{webhook}"
+    },
+    Pagerduty = new List<string>
+    {
+        "{key}"
+    },
+    Phones = new List<string>
+    {
+        "+1 NXX-NXX-XXXX"
+    },
+    Slack = new List<string>
+    {
+        "{webhook}"
+    },
+    Telegram = new List<string>
+    {
+        "{webhook}"
+    },
+    Victorops = new List<string>
+    {
+        "{webhook}"
+    },
+    Webhooks = new List<string>
+    {
+        "{webhook}"
+    }
+};
 ```
