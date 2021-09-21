@@ -85,20 +85,35 @@ _client.Create(request);
 
 ### Update
 ```c#
+var monitor = new Monitor("key")
+{
+    Assertions = new List<string>
+    {
+        "job.completes every 2 hours",
+        "metric.duration < 30min"
+    },
+    Timezone = "Europe/Stockholm"
+};
+var request = new UpdateRequest(monitor);
+_client.Update(request);
 ```
 
 ### Delete
 ```c#
+_client.Delete("key");
 ```
 
 ### Activities
 ```c#
+_client.Activities("key");
 ```
 
 ### Alerts
 ```c#
+_client.Alerts("key");
 ```
 
 ### Pings
 ```c#
+_client.Pings("key");
 ```
