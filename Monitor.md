@@ -65,6 +65,22 @@ public class SomeClass
 }
 ```
 
+### Find
+> Find will return a paged list of monitors
+
+### Response
+```c#
+{
+  "version": "2020-10-01",
+  "monitors": [
+    ...
+  ],
+  "page": 1,
+  "total_monitor_count": 120,
+  "page_size": 50
+}
+```
+
 ### Create
 > When `"key"` is omitted from `new Monitor(MonitorType.Job, "name", "key")` the monitor will be created with a auto-generated key (`6` characters) based on the characters `abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ123456790` ( e.g. `VR7t6i`).
 ```c#
