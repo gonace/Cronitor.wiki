@@ -69,7 +69,7 @@ public class SomeClass
 > Find will return a paged list of monitors
 
 ### Response
-```c#
+```json
 {
   "version": "2020-10-01",
   "monitors": [
