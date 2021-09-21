@@ -73,7 +73,8 @@ public class SomeClass
 {
   "version": "2020-10-01",
   "monitors": [
-    ...
+    {},
+    {}
   ],
   "page": 1,
   "total_monitor_count": 120,
