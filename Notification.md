@@ -46,7 +46,7 @@ public class SomeClass
 ```
 
 ### Create
-> where and how you wish to be contacted when alerting is triggered. The `Notifications` following key/value pairs are all options and at least one of which must not be empty.
+> Where and how you wish to be contacted when alerting is triggered. The `Notifications` following key/value pairs are all options and at least one of which must not be empty.
 ```c#
 var request = new CreateRequest("name", "key", new Notifications
 {
@@ -56,7 +56,7 @@ _client.Create(request);
 ```
 
 ### Update
-> where and how you wish to be contacted when alerting is triggered. The `Notifications` following key/value pairs are all options and at least one of which must not be empty.
+> Where and how you wish to be contacted when alerting is triggered. The `Notifications` following key/value pairs are all options and at least one of which must not be empty.
 ```c#
 var template = new Template
 {
