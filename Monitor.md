@@ -66,17 +66,33 @@ public class SomeClass
 ```
 
 ### Find
+```c#
+```
 
 ### Get
+```c#
+```
 
 ### Create
+```c#
+```
 
 ### Update
+```c#
+```
 
 ### Delete
+```c#
+```
 
 ### Activities
+```c#
+```
 
 ### Alerts
+```c#
+```
 
 ### Pings
+```c#
+```
