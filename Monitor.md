@@ -65,14 +65,6 @@ public class SomeClass
 }
 ```
 
-### Find
-```c#
-```
-
-### Get
-```c#
-```
-
 ### Create
 ```c#
 ```
