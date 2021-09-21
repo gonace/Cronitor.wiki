@@ -44,3 +44,15 @@ public class SomeClass
     }
 }
 ```
+
+### Create
+```c#
+
+```
+
+### Update
+```c#
+```
+### Delete
+```c#
+```
