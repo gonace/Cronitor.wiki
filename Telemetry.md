@@ -1,1 +1,1 @@
-_TODO_
+> Send telemetry events to Cronitor.
