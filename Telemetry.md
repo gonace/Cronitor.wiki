@@ -107,18 +107,18 @@ public class SomeClass
 
 #### Example
 ```c#
-    var command = new CompleteCommand()
-        .WithApiKey("apiKey")
-        .WithMonitorKey("monitorKey")
-        .WithEnvironment("Production")
-        .WithHost("127.0.0.1")
-        .WithMessage("Lorem ipsum dolor sit amet, consectetur adipiscing elit.")
-        .WithMetric(Metric.Count, new decimal(99.99))
-        .WithSeries("3de5db91-9c02-4e95-b8a9-9a2442702336")
-        .WithStatus(0);
-    
-    # Ping a monitor
-    _client.Ping(command);
-    # Ping a monitor asynchronous
-    _client.PingAsync(command);
+var command = new CompleteCommand()
+    .WithApiKey("apiKey")
+    .WithMonitorKey("monitorKey")
+    .WithEnvironment("Production")
+    .WithHost("127.0.0.1")
+    .WithMessage("Lorem ipsum dolor sit amet, consectetur adipiscing elit.")
+    .WithMetric(Metric.Count, new decimal(99.99))
+    .WithSeries("3de5db91-9c02-4e95-b8a9-9a2442702336")
+    .WithStatus(0);
+
+# Ping a monitor
+_client.Ping(command);
+# Ping a monitor asynchronous
+_client.PingAsync(command);
 ```
