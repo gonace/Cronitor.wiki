@@ -94,6 +94,10 @@ var monitor = new Monitor(MonitorType.Job, "name")
 var request = new CreateRequest(monitor);
 _client.Create(request);
 ```
+> You can also run this method asynchronously
+```c#
+_client.CreateAsync(request);
+```
 
 ### Update
 ```c#
@@ -109,21 +113,41 @@ var monitor = new Monitor("key")
 var request = new UpdateRequest(monitor);
 _client.Update(request);
 ```
+> You can also run this method asynchronously
+```c#
+_client.UpdateAsync(request);
+```
 
 ### Delete
 ```c#
 _client.Delete("key");
 ```
+> You can also run this method asynchronously
+```c#
+_client.DeleteAsync(request);
+```
 
 ### Pause/Unpause
 ```c#
 _client.Pause("key");
+_client.Pause("key", 24 /*hours*/);
+_client.Unpause("key");
+```
+> You can also run these methods asynchronously
+```c#
+_client.PauseAsync("key");
+_client.PauseAsync("key", 24 /*hours*/);
+_client.UnpauseAsync("key");
 ```
 
 ### Activities
 > For detailed documentation please read, https://cronitor.io/docs/activity-api#read-activity
 ```c#
 _client.Activities("key");
+```
+> You can also run this method asynchronously
+```c#
+_client.ActivitiesAsync(request);
 ```
 
 #### Response
@@ -152,6 +176,10 @@ _client.Activities("key");
 ```c#
 _client.Alerts("key");
 ```
+> You can also run this method asynchronously
+```c#
+_client.AlertsAsync(request);
+```
 
 #### Response
 > We're removing the wrapper so you'll just get a list of alerts
@@ -176,6 +204,10 @@ _client.Alerts("key");
 > For detailed documentation please read, https://cronitor.io/docs/activity-api#read-ping-history
 ```c#
 _client.Pings("key");
+```
+> You can also run this method asynchronously
+```c#
+_client.PingsAsync(request);
 ```
 
 #### Response
