@@ -121,16 +121,19 @@ _client.Delete("key");
 ```
 
 ### Activities
+> For detailed documentation please read, https://cronitor.io/docs/activity-api#read-activity
 ```c#
 _client.Activities("key");
 ```
 
 ### Alerts
+> For detailed documentation please read, https://cronitor.io/docs/activity-api#read-alert-history
 ```c#
 _client.Alerts("key");
 ```
 
 ### Pings
+> For detailed documentation please read, https://cronitor.io/docs/activity-api#read-ping-history
 ```c#
 _client.Pings("key");
 ```
