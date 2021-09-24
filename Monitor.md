@@ -16,50 +16,45 @@ public class SomeClass
         # Find all monitors
         _client.Find(int page = 1);
         _client.Find(request);
-        #  Find all monitors asynchronous
         _client.FindAsync(int page = 1);
         _client.FindAsync(request);
 
-
         # Get a monitor
         _client.Get("key");
-        # Get a monitor asynchronous
         _client.GetAsync("key");
-
 
         # Create a monitor
         _client.Create(request);
-        # Create a monitor asynchronous
         _client.CreateAsync(request);
-
 
         # Update a monitor
         _client.Update(request);
-        # Update a monitor asynchronous
         _client.UpdateAsync(request);
-
 
         # Delete a monitor
         _client.Delete("key");
-        # Delete a monitor asynchronous
         _client.DeleteAsync("key");
 
+        # Pause a monitor
+        _client.Pause("key");
+        _client.PauseAsync("key");
+        _client.Pause("key", 24 /*hours*/);
+        _client.PauseAsync("key", 24 /*hours*/);
+
+        # Unpause a monitor
+        _client.Unpause("key");
+        _client.UnpauseAsync("key");
 
         # Get activities for a monitor
         _client.Activities("key");
-        # Delete activities for a monitor asynchronous
         _client.ActivitiesAsync("key");
-
 
         # Get alerts for a monitor
         _client.Alerts("key");
-        # Delete alerts for a monitor asynchronous
         _client.AlertsAsync("key");
-
 
         # Get pings for a monitor
         _client.Pings("key");
-        # Delete pings for a monitor asynchronous
         _client.PingsAsync("key");
     }
 }
