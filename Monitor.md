@@ -154,6 +154,7 @@ _client.Alerts("key");
 ```
 
 #### Response
+> We're removing the wrapper so you'll just get a list of alerts
 ```json
 {
   "aBcDef": [
@@ -178,6 +179,7 @@ _client.Pings("key");
 ```
 
 #### Response
+> We're removing the wrapper so you'll just get a list of pings
 ```json
 {
   "aBcDef": [
