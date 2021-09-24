@@ -126,14 +126,76 @@ _client.Delete("key");
 _client.Activities("key");
 ```
 
+#### Response
+```json
+[
+  {
+    "created": "Fri, 17 Sep 2021, 00:56:38 CEST",
+    "from": "127.0.0.1",
+    "message": "",
+    "duration": 1236.421,
+    "monitor_name": "sql-server-backup-database",
+    "monitor_code": "aBcDef",
+    "stamp": "1631832998.360000",
+    "count": null,
+    "error_count": null,
+    "description": "ping",
+    "host": null,
+    "status": null,
+    "event": "complete"
+  }
+]
+```
+
 ### Alerts
 > For detailed documentation please read, https://cronitor.io/docs/activity-api#read-alert-history
 ```c#
 _client.Alerts("key");
 ```
 
+#### Response
+```json
+{
+  "aBcDef": [
+    {
+      "monitor_name": "sql-server-backup-database",
+      "stamp": "1631487371.961000",
+      "message": "Received a complete event. The alert from 3 hours 54 minutes ago is resolved.",
+      "from": "-",
+      "monitor_code": "aBcDef",
+      "event": "recovered",
+      "description": "alert",
+      "created": "Mon, 13 Sep 2021, 00:56:11 CEST"
+    }
+  ]
+}
+```
+
 ### Pings
 > For detailed documentation please read, https://cronitor.io/docs/activity-api#read-ping-history
 ```c#
 _client.Pings("key");
+```
+
+#### Response
+```json
+{
+  "aBcDef": [
+    {
+      "monitor_name": "sql-server-backup-database",
+      "from": "127.0.0.1",
+      "event": "complete",
+      "monitor_code": "aBcDef",
+      "host": null,
+      "created": "Fri, 17 Sep 2021, 00:56:38 CEST",
+      "status": null,
+      "message": "",
+      "duration": 1236.421,
+      "description": "ping",
+      "stamp": "1631832998.360000",
+      "error_count": null,
+      "count": null
+    }
+  ]
+}
 ```
