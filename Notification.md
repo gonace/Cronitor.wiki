@@ -54,6 +54,10 @@ var request = new CreateRequest("name", "key", new Notifications
 });
 _client.Create(request);
 ```
+> You can also run this method asynchronously
+```c#
+_client.CreateAsync(request);
+```
 
 ### Update
 > Where and how you wish to be contacted when alerting is triggered. The `Notifications` following key/value pairs are all options and at least one of which must not be empty.
@@ -68,10 +72,18 @@ var template = new Template
 var request = new UpdateRequest( "key", template);
 _client.Update(request);
 ```
+> You can also run this method asynchronously
+```c#
+_client.UpdateAsync(request);
+```
 
 ### Delete
 ```c#
 _client.Delete("key");
+```
+> You can also run this method asynchronously
+```c#
+_client.DeleteAsync(request);
 ```
 
 ## Notifications
