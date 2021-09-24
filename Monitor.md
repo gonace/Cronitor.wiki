@@ -45,19 +45,19 @@ public class SomeClass
         _client.DeleteAsync("key");
 
 
-        # Delete activities for a monitor
+        # Get activities for a monitor
         _client.Activities("key");
         # Delete activities for a monitor asynchronous
         _client.ActivitiesAsync("key");
 
 
-        # Delete alerts for a monitor
+        # Get alerts for a monitor
         _client.Alerts("key");
         # Delete alerts for a monitor asynchronous
         _client.AlertsAsync("key");
 
 
-        # Delete pings for a monitor
+        # Get pings for a monitor
         _client.Pings("key");
         # Delete pings for a monitor asynchronous
         _client.PingsAsync("key");
