@@ -115,6 +115,11 @@ _client.Update(request);
 _client.Delete("key");
 ```
 
+### Pause/Unpause
+```c#
+_client.Pause("key");
+```
+
 ### Activities
 > For detailed documentation please read, https://cronitor.io/docs/activity-api#read-activity
 ```c#
