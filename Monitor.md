@@ -110,6 +110,7 @@ new Check(Request request);
 new Check(string key, Request request);
 ```
 ##### Request
+> To read more about the limitations and details about the request object please refer to https://cronitor.io/docs/monitor-api#request
 ```c#
 var regions = new List<Region>
 {
