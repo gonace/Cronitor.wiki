@@ -109,6 +109,31 @@ _client.CreateAsync(request);
 new Check(Request request);
 new Check(string key, Request request);
 ```
+##### Request
+```c#
+var regions = new List<Region>
+{
+    Region.Bahrain,
+    Region.California,
+    Region.Dublin,
+    Region.Frankfurt,
+    Region.Mumbai,
+    Region.Ohio,
+    Region.SaoPaulo,
+    Region.Singapore,
+    Region.Stockholm,
+    Region.Sydney,
+    Region.Virginia
+}
+var request = new Request(url, regions)
+{
+    Body = "",
+    Cookies = "",
+    Headers = "",
+    Method = "GET",
+    TimeoutSeconds = 10
+}
+```
 #### Heartbeat
 ```c#
 new Heartbeat(string schedule);
