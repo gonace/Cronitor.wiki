@@ -78,18 +78,24 @@ public class SomeClass
 ```
 
 ### Create
-> When `"key"` is omitted from `new Monitor(MonitorType.Job, "name", "key")` the monitor will be created with a auto-generated key (`6` characters) based on the characters `abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ123456790` ( e.g. `VR7t6i`).
+> When `"key"` is omitted from `new Monitor()` the monitor will be created with an auto-generated key (`6` characters) based on the characters `abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ123456790` ( e.g. `VR7t6i`).
+
+> We provide three types of monitors: `Check`, `Heartbeat` and `Job` and this example uses `Job`
 ```c#
-var monitor = new Monitor(MonitorType.Job, "name")
+var monitor = new Job(MonitorKey)
 {
     Assertions = new List<string>
     {
-        "job.completes every 60 minutes",
-        "metric.duration < 15min"
+        "metric.duration < 30s",
+        "metric.error_count < 5"
     },
-    Platform = "SQL Maintenance Plan",
-    Schedule = "30 * * * *",
-    Timezone = "Europe/Stockholm",
+    Notify = new List<string>
+    {
+        "developers",
+        "administrators"
+    },
+    Schedule = "every 60 minutes",
+    Timezone = "Europe/Stockholm"
 };
 var request = new CreateRequest(monitor);
 _client.Create(request);
@@ -97,6 +103,21 @@ _client.Create(request);
 > You can also run this method asynchronously
 ```c#
 _client.CreateAsync(request);
+```
+#### Check
+```c#
+new Check(Request request);
+new Check(string key, Request request);
+```
+#### Heartbeat
+```c#
+new Heartbeat(string schedule);
+new Heartbeat(string key, string schedule);
+```
+#### Job
+```c#
+new Job();
+new Job(string key);
 ```
 
 ### Update
