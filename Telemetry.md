@@ -16,25 +16,25 @@ public class SomeClass
         # Begin / ping a monitor
         _client.Run("monitorKey");
         # Begin / ping a monitor asynchronous
-        _client.RunAsync("monitorKey");
+        await _client.RunAsync("monitorKey");
 
 
         # Complete a monitor
         _client.Complete("monitorKey");
         # Complete a monitor asynchronous
-        _client.CompleteAsync("monitorKey");
+        await _client.CompleteAsync("monitorKey");
         
 
         # Complete a monitor
         _client.Fail("monitorKey");
         # Complete a monitor asynchronous
-        _client.FailAsync("monitorKey");
+        await _client.FailAsync("monitorKey");
 
 
         # Tick a monitor
         _client.Tick("monitorKey");
         # Tick a monitor asynchronous
-        _client.TickAsync("monitorKey");
+        await _client.TickAsync("monitorKey");
     }
 }
 ```
@@ -56,25 +56,25 @@ public class SomeClass
         # Begin / ping a monitor
         _client.Run("monitorKey", "message");
         # Begin / ping a monitor asynchronous
-        _client.RunAsync("monitorKey", "message");
+        await _client.RunAsync("monitorKey", "message");
 
 
         # Complete a monitor
         _client.Complete("monitorKey", "message");
         # Complete a monitor asynchronous
-        _client.CompleteAsync("monitorKey", "message");
+        await _client.CompleteAsync("monitorKey", "message");
         
 
         # Complete a monitor
         _client.Fail("monitorKey", "message");
         # Complete a monitor asynchronous
-        _client.FailAsync("monitorKey", "message");
+        await _client.FailAsync("monitorKey", "message");
 
 
         # Tick a monitor
         _client.Tick("monitorKey", "message");
         # Tick a monitor asynchronous
-        _client.TickAsync("monitorKey", "message");
+        await _client.TickAsync("monitorKey", "message");
     }
 }
 ```
@@ -120,5 +120,5 @@ var command = new CompleteCommand()
 # Ping a monitor
 _client.Ping(command);
 # Ping a monitor asynchronous
-_client.PingAsync(command);
+await _client.PingAsync(command);
 ```
