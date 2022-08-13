@@ -16,31 +16,31 @@ public class SomeClass
         # Find all notification templates
         _client.Find();
         #  Find all notification templates asynchronous
-        _client.FindAsync();
+        await _client.FindAsync();
 
 
         # Get a notification templates
         _client.Get("name");
         # Get a notification templates asynchronous
-        _client.GetAsync("name");
+        await _client.GetAsync("name");
 
 
         # Create a notification template
         _client.Create(request);
         # Create a notification template asynchronous
-        _client.CreateAsync(request);
+        await _client.CreateAsync(request);
 
 
         # Update a notification template
         _client.Update(request);
         # Update a notification template asynchronous
-        _client.UpdateAsync(request);
+        await _client.UpdateAsync(request);
 
 
         # Delete a notification template
         _client.Delete(request);
         # Delete a notification template asynchronous
-        _client.DeleteAsync(request);
+        await _client.DeleteAsync(request);
     }
 }
 ```
@@ -56,7 +56,7 @@ _client.Create(request);
 ```
 > You can also run this method asynchronously
 ```c#
-_client.CreateAsync(request);
+await _client.CreateAsync(request);
 ```
 
 ### Update
@@ -74,7 +74,7 @@ _client.Update(request);
 ```
 > You can also run this method asynchronously
 ```c#
-_client.UpdateAsync(request);
+await _client.UpdateAsync(request);
 ```
 
 ### Delete
@@ -83,7 +83,7 @@ _client.Delete("key");
 ```
 > You can also run this method asynchronously
 ```c#
-_client.DeleteAsync(request);
+await _client.DeleteAsync(request);
 ```
 
 ## Notifications
