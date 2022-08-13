@@ -16,46 +16,46 @@ public class SomeClass
         # Find all monitors
         _client.Find(int page = 1);
         _client.Find(request);
-        _client.FindAsync(int page = 1);
-        _client.FindAsync(request);
+        await _client.FindAsync(int page = 1);
+        await _client.FindAsync(request);
 
         # Get a monitor
         _client.Get("key");
-        _client.GetAsync("key");
+        await _client.GetAsync("key");
 
         # Create a monitor
         _client.Create(request);
-        _client.CreateAsync(request);
+        await _client.CreateAsync(request);
 
         # Update a monitor
         _client.Update(request);
-        _client.UpdateAsync(request);
+        await _client.UpdateAsync(request);
 
         # Delete a monitor
         _client.Delete("key");
-        _client.DeleteAsync("key");
+        await _client.DeleteAsync("key");
 
         # Pause a monitor
         _client.Pause("key");
-        _client.PauseAsync("key");
+        await _client.PauseAsync("key");
         _client.Pause("key", 24 /*hours*/);
-        _client.PauseAsync("key", 24 /*hours*/);
+        await _client.PauseAsync("key", 24 /*hours*/);
 
         # Unpause a monitor
         _client.Unpause("key");
-        _client.UnpauseAsync("key");
+        await _client.UnpauseAsync("key");
 
         # Get activities for a monitor
         _client.Activities("key");
-        _client.ActivitiesAsync("key");
+        await _client.ActivitiesAsync("key");
 
         # Get alerts for a monitor
         _client.Alerts("key");
-        _client.AlertsAsync("key");
+        await _client.AlertsAsync("key");
 
         # Get pings for a monitor
         _client.Pings("key");
-        _client.PingsAsync("key");
+        await _client.PingsAsync("key");
     }
 }
 ```
@@ -102,7 +102,7 @@ _client.Create(request);
 ```
 > You can also run this method asynchronously
 ```c#
-_client.CreateAsync(request);
+await _client.CreateAsync(request);
 ```
 #### Check
 ```c#
@@ -162,7 +162,7 @@ _client.Update(request);
 ```
 > You can also run this method asynchronously
 ```c#
-_client.UpdateAsync(request);
+await _client.UpdateAsync(request);
 ```
 
 ### Delete
@@ -171,7 +171,7 @@ _client.Delete("key");
 ```
 > You can also run this method asynchronously
 ```c#
-_client.DeleteAsync(request);
+await _client.DeleteAsync(request);
 ```
 
 ### Pause/Unpause
@@ -182,9 +182,9 @@ _client.Unpause("key");
 ```
 > You can also run these methods asynchronously
 ```c#
-_client.PauseAsync("key");
-_client.PauseAsync("key", 24 /*hours*/);
-_client.UnpauseAsync("key");
+await _client.PauseAsync("key");
+await _client.PauseAsync("key", 24 /*hours*/);
+await _client.UnpauseAsync("key");
 ```
 
 ### Activities
@@ -194,7 +194,7 @@ _client.Activities("key");
 ```
 > You can also run this method asynchronously
 ```c#
-_client.ActivitiesAsync(request);
+await _client.ActivitiesAsync(request);
 ```
 
 #### Response
@@ -225,7 +225,7 @@ _client.Alerts("key");
 ```
 > You can also run this method asynchronously
 ```c#
-_client.AlertsAsync(request);
+await _client.AlertsAsync(request);
 ```
 
 #### Response
@@ -254,7 +254,7 @@ _client.Pings("key");
 ```
 > You can also run this method asynchronously
 ```c#
-_client.PingsAsync(request);
+await _client.PingsAsync(request);
 ```
 
 #### Response
