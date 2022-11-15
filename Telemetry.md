@@ -2,6 +2,18 @@
 
 ## Usage
 ```c#
+internal class Program
+{
+    private static async Task Main(string[] args)
+    {
+        await Host.CreateDefaultBuilder()
+            .UseCronitor((context) => context.Configuration.GetValue<string>("Cronitor:ApiKey"))
+            .Build()
+            .RunAsync();
+    }
+}
+```
+```c#
 public class SomeClass
 {
     private readonly TelemetryClient _client;
@@ -35,18 +47,6 @@ public class SomeClass
         _client.Tick("monitorKey");
         # Tick a monitor asynchronous
         await _client.TickAsync("monitorKey");
-    }
-}
-```
-```c#
-internal class Program
-{
-    private static async Task Main(string[] args)
-    {
-        await Host.CreateDefaultBuilder()
-            .UseCronitor((context) => context.Configuration.GetValue<string>("Cronitor:ApiKey"))
-            .Build()
-            .RunAsync();
     }
 }
 ```
