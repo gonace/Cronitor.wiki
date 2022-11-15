@@ -38,6 +38,18 @@ public class SomeClass
     }
 }
 ```
+```c#
+internal class Program
+{
+    private static async Task Main(string[] args)
+    {
+        await Host.CreateDefaultBuilder()
+            .UseCronitor((context) => context.Configuration.GetValue<string>("Cronitor:ApiKey"))
+            .Build()
+            .RunAsync();
+    }
+}
+```
 
 ### Message
 > Each `Command`-method in `TelemetryClient` can be sent with a message.
