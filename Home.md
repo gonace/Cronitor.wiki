@@ -8,3 +8,19 @@ This .NET library provides a simple abstraction for the pinging of a Cronitor mo
 * [Telemetry API](https://github.com/gonace/cronitor-net/wiki/Telemetry)
 
 ### Getting Started
+When
+
+#### HostBuilder
+```c#
+await Host.CreateDefaultBuilder()
+    .UseCronitor("apiKey")
+    .Build()
+    .RunAsync();
+```
+
+```c#
+await Host.CreateDefaultBuilder()
+    .UseCronitor((context) => context.Configuration.GetValue<string>("Cronitor:ApiKey"))
+    .Build()
+    .RunAsync();
+```
