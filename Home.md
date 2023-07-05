@@ -8,9 +8,11 @@ This .NET library provides a simple abstraction for the pinging of a Cronitor mo
 * [Telemetry API](https://github.com/gonace/cronitor-net/wiki/Telemetry)
 
 ### Getting Started
-When
+
 
 #### HostBuilder
+> When using .NET Generic Host, [HostBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.hostbuilder) it is recommended to also install [Cronitor.Extensions.Hosting](https://github.com/gonace/Cronitor.Extensions.Hosting) to enable a simpler setup.
+
 ```c#
 await Host.CreateDefaultBuilder()
     .UseCronitor("apiKey")
