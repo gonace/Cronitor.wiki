@@ -97,7 +97,7 @@ var monitor = new Job(MonitorKey)
     Schedule = "every 60 minutes",
     Timezone = "Europe/Stockholm"
 };
-var request = new CreateRequest(monitor);
+var request = new CreateMonitorRequest(monitor);
 _client.Create(request);
 ```
 > You can also run this method asynchronously
@@ -157,7 +157,7 @@ var monitor = new Monitor("key")
     },
     Timezone = "Europe/Stockholm"
 };
-var request = new UpdateRequest(monitor);
+var request = new UpdateMonitorRequest(monitor);
 _client.Update(request);
 ```
 > You can also run this method asynchronously
