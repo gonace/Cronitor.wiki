@@ -48,7 +48,7 @@ public class SomeClass
 ### Create
 > Where and how you wish to be contacted when alerting is triggered. The `Notifications` following key/value pairs are all options and at least one of which must not be empty.
 ```c#
-var request = new CreateRequest("name", "key", new Notifications
+var request = new CreateNotificationRequest("name", "key", new Notifications
 {
     Emails = new List<string> { "john.doe@bogus.tld", "jane.doe@bogus.tld" }
 });
@@ -69,7 +69,7 @@ var template = new Template
         Emails = new List<string> { "jane.doe@bogus.tld" }
     }
 };
-var request = new UpdateRequest( "key", template);
+var request = new UpdateNotificationRequest( "key", template);
 _client.Update(request);
 ```
 > You can also run this method asynchronously
