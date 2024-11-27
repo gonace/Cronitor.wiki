@@ -26,3 +26,5 @@ await Host.CreateDefaultBuilder()
     .Build()
     .RunAsync();
 ```
+
+The easiest way to use the client is to run .UseCronitor(), this will create a static instance (Cronitor) of the client that can be used throughout your application.
