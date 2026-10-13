@@ -1,4 +1,4 @@
-> Create, read, update and delete monitors ([Monitor API](https://cronitor.io/docs/monitor-api)).
+> Create, read, update and delete monitors ([Monitor API](https://cronitor.io/docs/monitors-api)).
 
 * [Getting a client](#getting-a-client)
 * [Methods](#methods)

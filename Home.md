@@ -30,11 +30,11 @@ The run is reported when it starts, and as complete when `CompleteAsync` is call
 * [Telemetry](https://github.com/gonace/Cronitor/wiki/Telemetry): run, complete, fail and tick, the using block, environments and custom commands.
 
 **Management**
-* [Monitors](https://github.com/gonace/Cronitor/wiki/Monitors) ([Monitor API](https://cronitor.io/docs/monitor-api)): list, get, create, update, clone, delete, pause and unpause.
+* [Monitors](https://github.com/gonace/Cronitor/wiki/Monitors) ([Monitor API](https://cronitor.io/docs/monitors-api)): list, get, create, update, clone, delete, pause and unpause.
 * [Schedules and assertions](https://github.com/gonace/Cronitor/wiki/Schedules-and-assertions): the fluent builders for a monitor's schedule and assertions.
-* [Activity](https://github.com/gonace/Cronitor/wiki/Activity) ([Activity API](https://cronitor.io/docs/activity-api)): a monitor's activity, alerts and pings.
+* [Activity](https://github.com/gonace/Cronitor/wiki/Activity): a monitor's activity, alerts and pings.
 * [Issues](https://github.com/gonace/Cronitor/wiki/Issues) ([Issues API](https://cronitor.io/docs/issues-api)): list, get, create, update and delete.
-* [Notifications](https://github.com/gonace/Cronitor/wiki/Notifications) ([Notifications API](https://cronitor.io/docs/template-api)): list, get, create, update and delete.
+* [Notifications](https://github.com/gonace/Cronitor/wiki/Notifications) ([Notifications API](https://cronitor.io/docs/notifications-api)): list, get, create, update and delete.
 
 **Integrations**
 * [Integrations](https://github.com/gonace/Cronitor/wiki/Integrations): report Quartz.NET, Hangfire, TickerQ and Coravel jobs without any reporting code in the jobs.

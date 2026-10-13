@@ -1,4 +1,4 @@
-> Create, read, update and delete notification lists ([Notifications API](https://cronitor.io/docs/template-api)).
+> Create, read, update and delete notification lists ([Notifications API](https://cronitor.io/docs/notifications-api)).
 
 A notification list says where alerts go: email addresses, phone numbers, Slack, PagerDuty and other integrations. Monitors name the lists they alert through in their [`Notify`](https://github.com/gonace/Cronitor/wiki/Monitors#properties) property; without it, a monitor uses the list with the key `default`.
 

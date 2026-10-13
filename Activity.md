@@ -1,4 +1,4 @@
-> Read a monitor's history: its activity, the alerts sent about it, and the pings it received ([Activity API](https://cronitor.io/docs/activity-api)).
+> Read a monitor's history: its activity, the alerts sent about it, and the pings it received.
 
 * [Getting a client](#getting-a-client)
 * [Methods](#methods)
