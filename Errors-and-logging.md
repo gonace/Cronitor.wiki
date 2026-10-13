@@ -32,6 +32,7 @@ Monitors, Activity, Issues and Notifications calls are sent once, without retrie
 | `TaskCanceledException` | Cronitor didn't answer within 100 seconds. |
 
 ```c#
+using Cronitor;
 using Cronitor.Exceptions;
 
 try

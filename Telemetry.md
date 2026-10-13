@@ -159,6 +159,7 @@ Telemetry never breaks the job it monitors: transient failures are retried, and 
 ## Custom commands
 Use `Ping` to send a `Command` when you need more than a message and environment, such as metrics, the host or a series. The commands are `RunCommand`, `CompleteCommand`, `FailCommand` and `TickCommand` in `Cronitor.Commands`.
 ```c#
+using Cronitor;
 using Cronitor.Commands;
 using Cronitor.Constants;
 
