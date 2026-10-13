@@ -12,7 +12,7 @@ Issues track incidents, whether opened by Cronitor when a monitor fails or by yo
 * [Delete](#delete)
 
 ## Getting a client
-Issues are managed through an `IIssuesClient`: `Cronitor.Cronitor.Issues` on the static class, injected after `.ConfigureCronitor()`, or created with `new IssuesClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `issuesClient`.
+Issues are managed through an `IIssuesClient`: `CronitorClient.Issues` on the static class, injected after `.ConfigureCronitor()`, or created with `new IssuesClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `issuesClient`.
 
 ## Methods
 Each method has a sync and an async (`…Async`) version. All of them [throw](https://github.com/gonace/Cronitor/wiki/Errors-and-logging#management) when Cronitor answers with an error.

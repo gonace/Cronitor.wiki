@@ -7,7 +7,7 @@
 * [Pings](#pings)
 
 ## Getting a client
-A monitor's history is read through the same `IMonitorsClient` as the monitor itself: `Cronitor.Cronitor.Monitors` on the static class, injected after `.ConfigureCronitor()`, or created with `new MonitorsClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `monitorsClient`.
+A monitor's history is read through the same `IMonitorsClient` as the monitor itself: `CronitorClient.Monitors` on the static class, injected after `.ConfigureCronitor()`, or created with `new MonitorsClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `monitorsClient`.
 
 ## Methods
 Each method has a sync and an async (`…Async`) version, takes the monitor's key, and [throws](https://github.com/gonace/Cronitor/wiki/Errors-and-logging#management) when Cronitor answers with an error.

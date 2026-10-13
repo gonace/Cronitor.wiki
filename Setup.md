@@ -29,27 +29,27 @@ There are three ways to get them:
 
 | Setup | How | Gives you |
 |---|---|---|
-| [Static class](#static-class) | `Cronitor.Cronitor.Configure("apiKey")` or `.UseCronitor()` | `Cronitor.Cronitor.Telemetries`, `.Monitors`, `.Issues`, `.Notifications`, and the telemetry methods directly on `Cronitor.Cronitor` |
+| [Static class](#static-class) | `CronitorClient.Configure("apiKey")` or `.UseCronitor()` | `CronitorClient.Telemetries`, `.Monitors`, `.Issues`, `.Notifications`, and the telemetry methods directly on `CronitorClient` |
 | [Dependency injection](#dependency-injection) | `.ConfigureCronitor()` | The four interfaces, injected into your classes |
 | [Creating clients yourself](#creating-clients-yourself) | `new TelemetriesClient("apiKey")` | One client, wherever you create it |
 
 The static class and dependency injection are independent: `.ConfigureCronitor()` doesn't configure the static class, and `.UseCronitor()` doesn't register anything for injection. Call both if you want both.
 
 ## Static class
-Configure the static `Cronitor` class once, at startup, then use it anywhere in your application:
+Configure the static `CronitorClient` once, at startup, then use it anywhere in your application:
 ```c#
-Cronitor.Cronitor.Configure("apiKey");
+CronitorClient.Configure("apiKey");
 
-await Cronitor.Cronitor.TickAsync("monitorKey");
-var monitor = await Cronitor.Cronitor.Monitors.GetAsync("monitorKey");
+await CronitorClient.TickAsync("monitorKey");
+var monitor = await CronitorClient.Monitors.GetAsync("monitorKey");
 ```
-> The class `Cronitor` is in the namespace `Cronitor`. In your own code, write `Cronitor.Cronitor.…`: `Cronitor.Configure(…)` on its own is read as the namespace and doesn't compile.
+> `CronitorClient` used to be called `Cronitor`. That name still works but is obsolete: it shares its name with the namespace `Cronitor`, so it can only be called as `Cronitor.Cronitor`.
 
 Using the static class before it's configured throws `NotConfiguredException`. Calling `Configure` again replaces the configuration.
 
 To log telemetry events that can't be delivered, pass an `ILoggerFactory`, see [Errors and logging](https://github.com/gonace/Cronitor/wiki/Errors-and-logging#logging):
 ```c#
-Cronitor.Cronitor.Configure("apiKey", loggerFactory);
+CronitorClient.Configure("apiKey", loggerFactory);
 ```
 
 ## Static class with the Generic Host

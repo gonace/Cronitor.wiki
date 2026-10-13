@@ -9,9 +9,9 @@ This is the documentation for [Cronitor](https://www.nuget.org/packages/Cronitor
 dotnet add package Cronitor
 ```
 ```c#
-Cronitor.Cronitor.Configure("apiKey");
+CronitorClient.Configure("apiKey");
 
-using (var run = await Cronitor.Cronitor.StartAsync("monitorKey"))
+using (var run = await CronitorClient.StartAsync("monitorKey"))
 {
     // ... do the work
     await run.CompleteAsync();
@@ -19,7 +19,7 @@ using (var run = await Cronitor.Cronitor.StartAsync("monitorKey"))
 ```
 The run is reported when it starts, and as complete when `CompleteAsync` is called. If the work throws, the run is disposed without it and reported as failed. A monitor that doesn't exist yet is created by its first event.
 
-> The class `Cronitor` is in the namespace `Cronitor`, so in your own code write `Cronitor.Cronitor.…`; `Cronitor.Configure(…)` on its own is read as the namespace and doesn't compile.
+> `CronitorClient` used to be called `Cronitor`. That name still works but is obsolete: it shares its name with the namespace `Cronitor`, so it can only be called as `Cronitor.Cronitor`.
 
 ## Pages
 **Getting started**
@@ -37,7 +37,7 @@ The run is reported when it starts, and as complete when `CompleteAsync` is call
 * [Notifications](https://github.com/gonace/Cronitor/wiki/Notifications) ([Notifications API](https://cronitor.io/docs/template-api)): list, get, create, update and delete.
 
 **Integrations**
-* [Integrations](https://github.com/gonace/Cronitor/wiki/Integrations): report Quartz.NET, Hangfire and TickerQ jobs without any reporting code in the jobs.
+* [Integrations](https://github.com/gonace/Cronitor/wiki/Integrations): report Quartz.NET, Hangfire, TickerQ and Coravel jobs without any reporting code in the jobs.
 
 ## Links
 * [Source code and README](https://github.com/gonace/Cronitor)

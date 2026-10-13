@@ -13,7 +13,7 @@ Telemetry events ([Telemetry](https://github.com/gonace/Cronitor/wiki/Telemetry)
 * If an event still can't be delivered, the method returns `false`, and the failure is [logged](#logging). A delivered event returns `true`.
 
 ```c#
-var delivered = await Cronitor.Cronitor.CompleteAsync("monitorKey");
+var delivered = await CronitorClient.CompleteAsync("monitorKey");
 if (!delivered)
 {
     // the job succeeded, but Cronitor doesn't know yet
@@ -36,7 +36,7 @@ using Cronitor.Exceptions;
 
 try
 {
-    await Cronitor.Cronitor.Monitors.PauseAsync("monitorKey", hours: 2);
+    await CronitorClient.Monitors.PauseAsync("monitorKey", hours: 2);
 }
 catch (ApiException ex)
 {
@@ -51,7 +51,7 @@ Mistakes in your own code throw, for telemetry too:
 
 | Exception | When |
 |---|---|
-| `NotConfiguredException` (`Cronitor.Exceptions`) | The static `Cronitor` class is used before `Configure` or `.UseCronitor()`, see [Setup](https://github.com/gonace/Cronitor/wiki/Setup#static-class). |
+| `NotConfiguredException` (`Cronitor.Exceptions`) | The static `CronitorClient` is used before `Configure` or `.UseCronitor()`, see [Setup](https://github.com/gonace/Cronitor/wiki/Setup#static-class). |
 | `ArgumentNullException` | An empty or whitespace monitor key, API key, or `With…` value on a [custom command](https://github.com/gonace/Cronitor/wiki/Telemetry#custom-commands). |
 
 ## Logging
@@ -64,11 +64,11 @@ The entry never contains the telemetry URL, since that contains your API key.
 
 With the .NET Generic Host, both `.ConfigureCronitor()` and `.UseCronitor()` use the host's logging automatically, so there is nothing to set up. For `.UseCronitor()`, logging applies from when the host starts.
 
-Without a host, pass an `ILoggerFactory`, either to the static `Cronitor` class or to a client:
+Without a host, pass an `ILoggerFactory`, either to the static `CronitorClient` or to a client:
 ```c#
 using var loggerFactory = LoggerFactory.Create(builder => builder.AddConsole());
 
-Cronitor.Cronitor.Configure("apiKey", loggerFactory);
+CronitorClient.Configure("apiKey", loggerFactory);
 // or
 var telemetriesClient = new TelemetriesClient("apiKey", loggerFactory);
 ```

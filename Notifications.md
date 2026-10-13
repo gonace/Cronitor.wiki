@@ -13,7 +13,7 @@ A notification list says where alerts go: email addresses, phone numbers, Slack,
 * [Delete](#delete)
 
 ## Getting a client
-Notification lists are managed through an `INotificationsClient`: `Cronitor.Cronitor.Notifications` on the static class, injected after `.ConfigureCronitor()`, or created with `new NotificationsClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `notificationsClient`.
+Notification lists are managed through an `INotificationsClient`: `CronitorClient.Notifications` on the static class, injected after `.ConfigureCronitor()`, or created with `new NotificationsClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `notificationsClient`.
 
 ## Methods
 Each method has a sync and an async (`…Async`) version. All of them [throw](https://github.com/gonace/Cronitor/wiki/Errors-and-logging#management) when Cronitor answers with an error.

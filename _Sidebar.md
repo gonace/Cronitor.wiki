@@ -15,7 +15,7 @@
 * [Notifications](https://github.com/gonace/Cronitor/wiki/Notifications)
 
 **Integrations**
-* [Quartz.NET, Hangfire, TickerQ](https://github.com/gonace/Cronitor/wiki/Integrations)
+* [Quartz.NET, Hangfire, TickerQ, Coravel](https://github.com/gonace/Cronitor/wiki/Integrations)
 
 ---
 [Source code](https://github.com/gonace/Cronitor) · [NuGet](https://www.nuget.org/packages/Cronitor)

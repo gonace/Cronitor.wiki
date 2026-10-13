@@ -13,15 +13,15 @@ Telemetry events report the state of a job to a monitor. A monitor that doesn't 
 * [Custom commands](#custom-commands)
 
 ## Getting a client
-Telemetry is sent through an `ITelemetriesClient`: from the static `Cronitor` class, injected after `.ConfigureCronitor()`, or created with `new TelemetriesClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The static class also has the telemetry methods directly:
+Telemetry is sent through an `ITelemetriesClient`: from the static `CronitorClient`, injected after `.ConfigureCronitor()`, or created with `new TelemetriesClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The static class also has the telemetry methods directly:
 ```c#
-await Cronitor.Cronitor.TickAsync("monitorKey");
+await CronitorClient.TickAsync("monitorKey");
 // or
 await telemetriesClient.TickAsync("monitorKey");
 ```
 
 ## Events
-Each event has a sync and an async (`…Async`) method, on both `ITelemetriesClient` and the static `Cronitor` class:
+Each event has a sync and an async (`…Async`) method, on both `ITelemetriesClient` and the static `CronitorClient`:
 
 | Method | Event |
 |---|---|
@@ -46,7 +46,7 @@ Monitor keys may contain any character except `/`, which Cronitor doesn't accept
 ## Using block
 `Start` reports the run and returns an `ITelemetryRun`. Call `Complete` when the job succeeds; if the run is disposed without it (for example because the job threw an exception), it's reported as failed.
 ```c#
-using (var run = await Cronitor.Cronitor.StartAsync("monitorKey"))
+using (var run = await CronitorClient.StartAsync("monitorKey"))
 {
     // ... do the work
     await run.CompleteAsync();
@@ -85,13 +85,13 @@ Without a using block, report each event yourself:
 ```c#
 try
 {
-    await Cronitor.Cronitor.RunAsync("monitorKey");
+    await CronitorClient.RunAsync("monitorKey");
     // ... do the work
-    await Cronitor.Cronitor.CompleteAsync("monitorKey", "Done");
+    await CronitorClient.CompleteAsync("monitorKey", "Done");
 }
 catch (Exception ex)
 {
-    await Cronitor.Cronitor.FailAsync("monitorKey", ex.Message);
+    await CronitorClient.FailAsync("monitorKey", ex.Message);
     throw;
 }
 ```
@@ -106,10 +106,10 @@ await telemetriesClient.TickAsync("monitorKey");
 ## Environment
 Every event takes an optional `environment`, for monitors that run in more than one environment (e.g. staging and production). Alerting can be configured per environment.
 ```c#
-await Cronitor.Cronitor.RunAsync("monitorKey", environment: "staging");
-await Cronitor.Cronitor.CompleteAsync("monitorKey", "Done", "staging");
+await CronitorClient.RunAsync("monitorKey", environment: "staging");
+await CronitorClient.CompleteAsync("monitorKey", "Done", "staging");
 
-using (var run = await Cronitor.Cronitor.StartAsync("monitorKey", "staging"))
+using (var run = await CronitorClient.StartAsync("monitorKey", "staging"))
 {
     await run.CompleteAsync();
 }
@@ -173,7 +173,7 @@ var command = new CompleteCommand()
     .WithSeries("3de5db91-9c02-4e95-b8a9-9a2442702336")
     .WithStatus("0");
 
-await Cronitor.Cronitor.PingAsync(command);
+await CronitorClient.PingAsync(command);
 // or
 await telemetriesClient.PingAsync(command);
 ```

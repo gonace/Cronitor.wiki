@@ -13,7 +13,7 @@
 * [Pause and unpause](#pause-and-unpause)
 
 ## Getting a client
-Monitors are managed through an `IMonitorsClient`: `Cronitor.Cronitor.Monitors` on the static class, injected after `.ConfigureCronitor()`, or created with `new MonitorsClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `monitorsClient`; `Cronitor.Cronitor.Monitors` works the same way.
+Monitors are managed through an `IMonitorsClient`: `CronitorClient.Monitors` on the static class, injected after `.ConfigureCronitor()`, or created with `new MonitorsClient("apiKey")`. See [Setup](https://github.com/gonace/Cronitor/wiki/Setup) for each. The examples below use `monitorsClient`; `CronitorClient.Monitors` works the same way.
 
 ## Methods
 Each method has a sync and an async (`…Async`) version. All of them [throw](https://github.com/gonace/Cronitor/wiki/Errors-and-logging#management) when Cronitor answers with an error.
