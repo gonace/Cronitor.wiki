@@ -144,14 +144,21 @@ public class CleanupService : BackgroundService
         {
             using (var run = await _telemetriesClient.StartAsync("cleanup"))
             {
-                // ... do the work
-                await run.CompleteAsync();
+                try
+                {
+                    // ... do the work
+                    await run.CompleteAsync();
+                }
+                catch (Exception exception) when (!stoppingToken.IsCancellationRequested)
+                {
+                    await run.FailAsync(exception.Message);
+                }
             }
         }
     }
 }
 ```
-If the work throws, the run is disposed without `Complete` and reported as failed.
+A failed pass is reported with its message and the loop continues; without the `catch`, an exception in `ExecuteAsync` stops the whole application by default. A pass interrupted by shutdown is reported as failed, since its run is disposed without being completed.
 
 ## Delivery and errors
 Telemetry never breaks the job it monitors: transient failures are retried, and if an event still can't be delivered the method returns `false` instead of throwing, and logs an error. An empty monitor key, or using the static class before it's configured, still throws. See [Errors and logging](https://github.com/gonace/Cronitor/wiki/Errors-and-logging) for the details and how to set up logging.

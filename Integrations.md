@@ -18,4 +18,4 @@ Each package's major version matches its scheduler's, so pick the one for the sc
 * **Reporting never breaks a job:** if Cronitor can't be reached, the job still runs, and the error is logged.
 
 ## Without an integration
-For schedulers without an integration, or jobs you run yourself, report from the job with a [using block](https://github.com/gonace/Cronitor/wiki/Telemetry#using-block).
+For schedulers without an integration, or jobs you run yourself, report from the job with a [using block](https://github.com/gonace/Cronitor/wiki/Telemetry#using-block). For a `BackgroundService` that repeats its work in a loop, see [BackgroundService](https://github.com/gonace/Cronitor/wiki/Telemetry#backgroundservice).
