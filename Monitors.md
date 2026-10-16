@@ -2,6 +2,7 @@
 
 * [Getting a client](#getting-a-client)
 * [Methods](#methods)
+* [Monitor keys](#monitor-keys)
 * [Monitor types](#monitor-types)
 * [Create](#create)
 * [Properties](#properties)
@@ -22,16 +23,21 @@ Each method has a sync and an async (`…Async`) version. All of them [throw](ht
 |---|---|---|
 | `ListAsync(int page = 1)` | `ListMonitorResponse` | One page of monitors |
 | `ListAsync(ListMonitorRequest request)` | `ListMonitorResponse` | One page of monitors, filtered and sorted |
-| `GetAsync(string key)` | `Monitor` | One monitor |
+| `GetAsync(MonitorKey key)` | `Monitor` | One monitor |
 | `CreateAsync(CreateMonitorRequest request)` | `IEnumerable<Monitor>` | Creates one or more monitors |
 | `UpdateAsync(UpdateMonitorRequest request)` | `IEnumerable<Monitor>` | Updates one or more monitors |
-| `CloneAsync(string key, string name = null)` | `Monitor` | Copies a monitor |
-| `DeleteAsync(string key)` | | Deletes a monitor |
-| `PauseAsync(string key, int? hours = null)` | | Pauses alerting, for a number of hours or until unpaused |
-| `UnpauseAsync(string key)` | | Resumes alerting |
+| `CloneAsync(MonitorKey key, string name = null)` | `Monitor` | Copies a monitor |
+| `DeleteAsync(MonitorKey key)` | | Deletes a monitor |
+| `PauseAsync(MonitorKey key, int? hours = null)` | | Pauses alerting, for a number of hours or until unpaused |
+| `UnpauseAsync(MonitorKey key)` | | Resumes alerting |
 | `ActivitiesAsync`, `AlertsAsync`, `PingsAsync` | | A monitor's history, see [Activity](https://github.com/gonace/Cronitor/wiki/Activity) |
 
 `Monitor` is `Cronitor.Models.Monitor`. If your project also imports `System.Threading` (projects with implicit usings do), `Monitor` alone is ambiguous with `System.Threading.Monitor`; use `var`, as below, or the full name.
+
+## Monitor keys
+A monitor key is a `MonitorKey`, and a string converts to one, so `GetAsync("nightly-backup")` works as is. It follows the same [rules for keys](https://github.com/gonace/Cronitor/wiki/Telemetry#events) as telemetry, and an invalid key throws an `ArgumentException` before anything is sent. Keys read from Cronitor are taken as they are, even if they break those rules, so a monitor you've read can always be passed back, such as `GetAsync(monitor.Key)`.
+
+Cronitor treats keys as case-insensitive, so two `MonitorKey`s that differ only in case are equal.
 
 ## Monitor types
 Create a monitor from the class for its type, in `Cronitor.Models.Monitors`:
@@ -107,7 +113,7 @@ Properties you can set (all optional except the key):
 
 | Property | Description |
 |---|---|
-| `Key` | The monitor's unique key, used by the API and by telemetry. Can't contain `/`. |
+| `Key` | The monitor's unique key, used by the API and by telemetry. A `MonitorKey`, see [Monitor keys](#monitor-keys). |
 | `Name` | The display name, used in alerts and in Cronitor. |
 | `Schedule` / `Schedules` | When to expect telemetry (job, heartbeat) or how often to make requests (check). `Schedule` sets a single schedule. |
 | `Assertions` | Rules that must hold, such as a maximum duration or a response code. |

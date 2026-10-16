@@ -14,9 +14,9 @@ Each method has a sync and an async (`…Async`) version, takes the monitor's ke
 
 | Method | Returns | Description |
 |---|---|---|
-| `ActivitiesAsync(string key)` | `IEnumerable<Activity>` | The monitor's recent activity |
-| `AlertsAsync(string key)` | `IEnumerable<Alert>` | The alerts and recoveries sent about the monitor |
-| `PingsAsync(string key)` | `IEnumerable<Ping>` | The pings the monitor received, and its alerts |
+| `ActivitiesAsync(MonitorKey key)` | `IEnumerable<Activity>` | The monitor's recent activity |
+| `AlertsAsync(MonitorKey key)` | `IEnumerable<Alert>` | The alerts and recoveries sent about the monitor |
+| `PingsAsync(MonitorKey key)` | `IEnumerable<Ping>` | The pings the monitor received, and its alerts |
 
 The models are in `Cronitor.Models`. Cronitor prunes old history, so these return recent entries only.
 

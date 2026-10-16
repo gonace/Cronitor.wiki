@@ -13,7 +13,8 @@ Each package's major version matches its scheduler's, so pick the one for the sc
 
 ## What they have in common
 * **Setup:** register Cronitor with `.ConfigureCronitor()` (see [Setup](https://github.com/gonace/Cronitor/wiki/Setup#dependency-injection)), then enable the integration when you add the scheduler. Hangfire can also use the static `CronitorClient` instead. With Coravel, you also choose which jobs are reported, by scheduling them with `ScheduleWithCronitor<TJob>()` instead of `Schedule<TJob>()`.
-* **Monitor keys:** a job reports to the monitor whose key is the job's name: the job name in Quartz, the recurring job ID in Hangfire, the function name in TickerQ, the job's class name in Coravel. Cronitor doesn't accept `/` in a monitor key, so a `/` in the name becomes `-`; a key you give Coravel's `ScheduleWithCronitor()` can't contain one.
+* **Monitor keys:** a job reports to the monitor whose key is the job's name: the job name in Quartz, the recurring job ID in Hangfire, the function name in TickerQ, the job's class name in Coravel. Cronitor doesn't accept `/` in a monitor key, so a `/` in the name becomes `-`, and whitespace at either end is removed. In Quartz, Hangfire and TickerQ, a job whose name still breaks Cronitor's [rules for keys](https://github.com/gonace/Cronitor/wiki/Telemetry#events), such as one longer than 100 characters, isn't reported or synced, and the reason is logged. In Coravel, a class name longer than 100 characters throws when the job is scheduled.
+* **Keys you choose:** a key you give Quartz's `WithCronitorMonitorKey()` or Coravel's `ScheduleWithCronitor()` is used exactly as given, so it must follow the rules for keys; it throws when the job is configured if it doesn't.
 * **Monitors are created for you:** a monitor that doesn't exist yet is created by the job's first report.
 * **Reporting never breaks a job:** if Cronitor can't be reached, the job still runs, and the error is logged.
 

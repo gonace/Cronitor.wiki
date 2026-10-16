@@ -34,14 +34,14 @@ Each event has a sync and an async (`…Async`) method, on both `ITelemetriesCli
 
 `Run`, `Complete`, `Fail` and `Tick` take the same parameters:
 ```c#
-Task<bool> RunAsync(string monitorKey, string message = null, string environment = null);
+Task<bool> RunAsync(MonitorKey monitorKey, string message = null, string environment = null);
 ```
 `Start` takes a monitor key and an optional environment:
 ```c#
-Task<ITelemetryRun> StartAsync(string monitorKey, string environment = null);
+Task<ITelemetryRun> StartAsync(MonitorKey monitorKey, string environment = null);
 ```
 
-Monitor keys may contain any character except `/`, which Cronitor doesn't accept in a monitor key; an event for such a key can't be delivered.
+A monitor key is a `MonitorKey`, and a string converts to one, so `RunAsync("monitorKey")` works as before. It follows Cronitor's rules for keys: it can't be blank, contain `/`, be longer than 100 Unicode characters (an emoji counts as one), or start or end with whitespace, and it must be valid Unicode. An invalid key throws an `ArgumentException` before anything is sent, since Cronitor would otherwise drop the event without telling.
 
 ## Using block
 `Start` reports the run and returns an `ITelemetryRun`. Call `Complete` when the job succeeds; if the run is disposed without it (for example because the job threw an exception), it's reported as failed.
@@ -161,7 +161,7 @@ public class CleanupService : BackgroundService
 A failed pass is reported with its message and the loop continues; without the `catch`, an exception in `ExecuteAsync` stops the whole application by default. A pass interrupted by shutdown is reported as failed, since its run is disposed without being completed.
 
 ## Delivery and errors
-Telemetry never breaks the job it monitors: transient failures are retried, and if an event still can't be delivered the method returns `false` instead of throwing, and logs an error. An empty monitor key, or using the static class before it's configured, still throws. See [Errors and logging](https://github.com/gonace/Cronitor/wiki/Errors-and-logging) for the details and how to set up logging.
+Telemetry never breaks the job it monitors: transient failures are retried, and if an event still can't be delivered the method returns `false` instead of throwing, and logs an error. An [invalid monitor key](#events), or using the static class before it's configured, still throws. See [Errors and logging](https://github.com/gonace/Cronitor/wiki/Errors-and-logging) for the details and how to set up logging.
 
 ## Custom commands
 Use `Ping` to send a `Command` when you need more than a message and environment, such as metrics, the host or a series. The commands are `RunCommand`, `CompleteCommand`, `FailCommand` and `TickCommand` in `Cronitor.Commands`.
@@ -190,7 +190,7 @@ await telemetriesClient.PingAsync(command);
 | Method | Parameter | Description |
 |---|---|---|
 | `WithApiKey(string)` | | Required. Your API key, found on your account [settings](https://cronitor.io/settings) page. |
-| `WithMonitorKey(string)` | | Required. The monitor's unique key. |
+| `WithMonitorKey(MonitorKey)` | | Required. The monitor's unique key, following the [rules for keys](#events). |
 | `WithEnvironment(string)` | `env` | The environment the event is sent from. |
 | `WithHost(string)` | `host` | The hostname of the server sending the event. |
 | `WithMessage(string)` | `message` | A message of up to 2000 characters. |
@@ -206,4 +206,4 @@ The metrics are in `Cronitor.Constants.Metric`:
 | `Metric.Duration` | `duration:*` | The duration of the job |
 | `Metric.Errors` | `error_count:*` | The number of errors that occurred |
 
-Every `With…` method except `WithMetric` throws `ArgumentNullException` for an empty or whitespace value.
+Every `With…` method except `WithMetric` throws `ArgumentNullException` for an empty or whitespace value. A monitor key that breaks the [rules for keys](#events) in another way throws `ArgumentException`.

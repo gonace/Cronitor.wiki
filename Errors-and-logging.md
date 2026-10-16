@@ -54,6 +54,7 @@ Mistakes in your own code throw, for telemetry too:
 |---|---|
 | `NotConfiguredException` (`Cronitor.Exceptions`) | The static `CronitorClient` is used before `Configure` or `.UseCronitor()`, see [Setup](https://github.com/gonace/Cronitor/wiki/Setup#static-class). |
 | `ArgumentNullException` | An empty or whitespace monitor key, API key, or `With…` value on a [custom command](https://github.com/gonace/Cronitor/wiki/Telemetry#custom-commands). |
+| `ArgumentException` | A monitor key that breaks Cronitor's [rules for keys](https://github.com/gonace/Cronitor/wiki/Telemetry#events) in another way, such as containing `/` or being longer than 100 characters. |
 
 ## Logging
 Telemetry events that can't be delivered, even after retries, are logged as errors through `ILogger` (`Microsoft.Extensions.Logging`). With the console logger, an entry starts like this, followed by the exception:
