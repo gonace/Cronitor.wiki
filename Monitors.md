@@ -76,6 +76,16 @@ var check = new Check("homepage", new Request("https://example.com", new[] { Reg
 
 A check's `Request` takes the URL and the regions to request it from (`Cronitor.Constants.Region`). It also has `Method` (default `GET`), `Body`, `Headers`, `Cookies`, `TimeoutSeconds` (default 10), `FollowRedirects` and `VerifySsl`.
 
+A monitor read from Cronitor, whether you get, list, create, update or clone it, comes back as the class for its type, so what only that class has, such as a check's `Request`, is there too; a monitor of another type, such as a site, comes back as a plain `Monitor`. Cronitor names a heartbeat's type `heartbeat` when it sends it back:
+```c#
+using Cronitor.Models.Monitors;
+
+if (await monitorsClient.GetAsync("homepage") is Check check)
+{
+    Console.WriteLine(check.Request.Url);
+}
+```
+
 ## Create
 ```c#
 using Cronitor.Assertions;
@@ -222,7 +232,7 @@ monitor.GraceSeconds = 600;
 
 var monitors = await monitorsClient.UpdateAsync(new UpdateMonitorRequest(monitor));
 ```
-Like `CreateMonitorRequest`, `UpdateMonitorRequest` takes one monitor or several. Properties that are `null` aren't sent. `GraceSeconds` is a number rather than a nullable one, so it's always sent: an update built from a new `Job("nightly-backup")` instead of a monitor you got sends a grace period of 0. Getting the monitor first avoids that.
+Like `CreateMonitorRequest`, `UpdateMonitorRequest` takes one monitor or several. Properties that are `null` aren't sent.
 
 ## Clone
 Creates a copy of a monitor, optionally with a new name, and returns the copy:

@@ -40,6 +40,7 @@ Task<bool> RunAsync(MonitorKey monitorKey, string message = null, string environ
 ```c#
 Task<ITelemetryRun> StartAsync(MonitorKey monitorKey, string environment = null);
 ```
+Cronitor keeps the first 2000 characters of a message, so only those are sent; a longer message is cut, without splitting a character such as an emoji.
 
 A monitor key is a `MonitorKey`, and a string converts to one, so `RunAsync("monitorKey")` works as before. It follows Cronitor's rules for keys: it can't be blank, contain `/`, be longer than 100 Unicode characters (an emoji counts as one), or start or end with whitespace, and it must be valid Unicode. An invalid key throws an `ArgumentException` before anything is sent, since Cronitor would otherwise drop the event without telling.
 
@@ -68,17 +69,21 @@ using (var run = await telemetriesClient.StartAsync("monitorKey", environment: "
 }
 ```
 
-`ITelemetryRun` has these methods; each takes an optional `message`:
+`ITelemetryRun` has these methods:
 
 | Method | Event |
 |---|---|
-| `Complete` / `CompleteAsync` | The run has finished successfully |
-| `Fail` / `FailAsync` | The run has failed |
-| `Dispose` | Reports `fail` if the run was neither completed nor failed |
+| `Complete` / `CompleteAsync` | The run has finished successfully, with an optional `message` |
+| `Fail` / `FailAsync` | The run has failed, with an optional `message` |
+| `Abandon` / `AbandonAsync` | The run was stopped before it could end, with a required `message`, see below |
+| `Dispose` | Reports `fail` if the run was neither completed, failed nor abandoned |
 
 * Every run gets its own `series`, so overlapping runs of the same monitor are matched correctly.
-* A run is finished once: after `Complete` or `Fail`, further calls send nothing and return `false`.
+* A run is finished once: after `Complete`, `Fail` or `Abandon`, further calls send nothing and return `false`.
 * `Dispose` never throws, so it can't hide an exception thrown by the job itself.
+* A run belongs to the client that started it. Finish it before that client is disposed, for example before the end of the dependency injection scope the client came from; after that, its end can't be sent, and the call returns `false` and logs an error.
+
+`Abandon` is for a run that was stopped before it could end, such as when the service went offline during a deploy. Neither completing nor failing it would be true, so it reports the message as a `tick` instead: the monitor keeps its state and doesn't alert, and Cronitor keeps the run open until the job runs again. A message is required, since an abandoned run would otherwise leave no trace of why; an empty one throws `ArgumentNullException`. The [integrations](https://github.com/gonace/Cronitor/wiki/Integrations) abandon a job's run when the application stops while it runs.
 
 ## Run, Complete and Fail
 Without a using block, report each event yourself:
@@ -193,7 +198,7 @@ await telemetriesClient.PingAsync(command);
 | `WithMonitorKey(MonitorKey)` | | Required. The monitor's unique key, following the [rules for keys](#events). |
 | `WithEnvironment(string)` | `env` | The environment the event is sent from. |
 | `WithHost(string)` | `host` | The hostname of the server sending the event. |
-| `WithMessage(string)` | `message` | A message of up to 2000 characters. |
+| `WithMessage(string)` | `message` | A message. Only its first 2000 characters are sent, since Cronitor keeps no more. |
 | `WithMetric(Metric, value)` | `metric` | A metric; `value` is a `string`, `int`, `decimal` or `double`. Call it once per metric. |
 | `WithSeries(string)` | `series` | A unique ID that matches a `run` to its `complete` or `fail`. Improves matching for jobs that ping every few seconds. |
 | `WithStatus(string)` | `status_code` | The exit code returned from the job. |

@@ -20,7 +20,7 @@ Each method has a sync and an async (`…Async`) version. All of them [throw](ht
 
 | Method | Returns | Description |
 |---|---|---|
-| `ListAsync()` | `ListNotificationResponse` | The first page of notification lists |
+| `ListAsync(int page = 1)` | `ListNotificationResponse` | One page of notification lists |
 | `GetAsync(string key)` | `Notification` | One notification list |
 | `CreateAsync(CreateNotificationRequest request)` | `Notification` | Creates a notification list |
 | `UpdateAsync(UpdateNotificationRequest request)` | `Notification` | Updates a notification list |
@@ -107,9 +107,9 @@ foreach (var monitor in list.MonitorDetails)
 ```
 
 ## List
-`ListAsync` returns the first page of notification lists. `Items` holds the lists, and `Total` the number of lists in your account:
+`ListAsync` returns one page of notification lists, 50 to a page. `Items` holds the lists, and `Total` the number of lists in your account:
 ```c#
-var response = await notificationsClient.ListAsync();
+var response = await notificationsClient.ListAsync(page: 2);
 
 foreach (var list in response.Items)
 {

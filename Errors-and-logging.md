@@ -20,7 +20,7 @@ if (!delivered)
 }
 ```
 
-In a [using block](https://github.com/gonace/Cronitor/wiki/Telemetry#using-block), `Complete` and `Fail` return `false` in the same way, and also when the run was already completed or failed. Disposing a run never throws.
+In a [using block](https://github.com/gonace/Cronitor/wiki/Telemetry#using-block), `Complete`, `Fail` and `Abandon` return `false` in the same way, and also when the run had already ended. Disposing a run never throws.
 
 ## Management
 Monitors, Activity, Issues and Notifications calls are sent once, without retries, and throw when they fail:
