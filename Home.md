@@ -32,6 +32,7 @@ The run is reported when it starts, and as complete when `CompleteAsync` is call
 **Management**
 * [Monitors](https://github.com/gonace/Cronitor/wiki/Monitors) ([Monitor API](https://cronitor.io/docs/monitors-api)): list, get, create, update, clone, delete, pause and unpause.
 * [Schedules and assertions](https://github.com/gonace/Cronitor/wiki/Schedules-and-assertions): the fluent builders for a monitor's schedule and assertions.
+* [Schedule sync](https://github.com/gonace/Cronitor/wiki/Schedule-sync): send your jobs' schedules to Cronitor, and convert a time zone to the IANA name Cronitor expects.
 * [Activity](https://github.com/gonace/Cronitor/wiki/Activity): a monitor's activity, alerts and pings.
 * [Issues](https://github.com/gonace/Cronitor/wiki/Issues) ([Issues API](https://cronitor.io/docs/issues-api)): list, get, create, update and delete.
 * [Notifications](https://github.com/gonace/Cronitor/wiki/Notifications) ([Notifications API](https://cronitor.io/docs/notifications-api)): list, get, create, update and delete.

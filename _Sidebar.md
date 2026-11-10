@@ -10,6 +10,7 @@
 **Management**
 * [Monitors](https://github.com/gonace/Cronitor/wiki/Monitors)
 * [Schedules and assertions](https://github.com/gonace/Cronitor/wiki/Schedules-and-assertions)
+* [Schedule sync](https://github.com/gonace/Cronitor/wiki/Schedule-sync)
 * [Activity](https://github.com/gonace/Cronitor/wiki/Activity)
 * [Issues](https://github.com/gonace/Cronitor/wiki/Issues)
 * [Notifications](https://github.com/gonace/Cronitor/wiki/Notifications)
