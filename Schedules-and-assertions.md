@@ -72,4 +72,83 @@ var schedule = Schedule.Cron.Create()
 | Month | `Month(int)` or `Month(string)` | | `MonthRange(from, to)` |
 | Day of week | `DayOfWeek(int)` or `DayOfWeek(string)` | | `DayOfWeekRange(from, to)` |
 
-The `string` overloads take anything cron accepts in that field, such as a list: `.DayOfM
+The `string` overloads take anything cron accepts in that field, such as a list: `.DayOfWeek("1,3,5")`.
+
+### Intervals
+`Schedule.Every(n)` repeats at a fixed interval instead of at set times:
+```c#
+using Cronitor.Models.Monitors;
+using Cronitor.Scheduling;
+
+var heartbeat = new Heartbeat("queue-worker", Schedule.Every(5).Minutes);
+```
+
+| Property | Produces |
+|---|---|
+| `Schedule.Every(30).Seconds` | `every 30 seconds` |
+| `Schedule.Every(5).Minutes` | `every 5 minutes` |
+| `Schedule.Every(2).Hours` | `every 2 hours` |
+| `Schedule.Every(1).Days` | `every 1 days` |
+
+### Raw strings
+A schedule is a `ScheduleExpression`, and a string converts to one, so a cron expression or interval written by hand works too:
+```c#
+using Cronitor.Models.Monitors;
+
+var job = new Job("nightly-backup")
+{
+    Schedule = "0 3 * * *"
+};
+```
+
+## Assertions
+Assertions are rules that each run or request must meet, such as a maximum duration or an expected response code; when one isn't met, Cronitor alerts. `Assertion.Metric` builds them for jobs and heartbeats, and `Assertion.Response` for checks. Each one ends with a comparison: `Equals(value)`, `LessThan(value)`, `GreaterThan(value)` or `Contains(value)`.
+
+### Metric assertions
+```c#
+using Cronitor.Assertions;
+using Cronitor.Models.Monitors;
+
+var job = new Job("nightly-backup")
+{
+    Assertions = new[]
+    {
+        Assertion.Metric.Duration.LessThan("30 min"),
+        Assertion.Metric.ErrorCount.Equals(0)
+    }
+};
+```
+
+| Builder | Produces |
+|---|---|
+| `Assertion.Metric.Duration.LessThan("30 min")` | `metric.duration < 30 min` |
+| `Assertion.Metric.Count.GreaterThan(10)` | `metric.count > 10` |
+| `Assertion.Metric.ErrorCount.Equals(0)` | `metric.error_count = 0` |
+
+### Response assertions
+```c#
+using Cronitor.Assertions;
+using Cronitor.Constants;
+using Cronitor.Models;
+using Cronitor.Models.Monitors;
+
+var check = new Check("homepage", new Request("https://example.com", new[] { Region.Frankfurt }))
+{
+    Assertions = new[]
+    {
+        Assertion.Response.Code.Equals(200),
+        Assertion.Response.Time.LessThan("2s")
+    }
+};
+```
+
+| Builder | Produces |
+|---|---|
+| `Assertion.Response.Code.Equals(200)` | `response.code = 200` |
+| `Assertion.Response.Time.LessThan("2s")` | `response.time < 2s` |
+| `Assertion.Response.Body.Contains("ok")` | `response.body contains ok` |
+| `Assertion.Response.Json("status").Equals("up")` | `response.json status = up` |
+| `Assertion.Response.Header("content-type").Contains("json")` | `response.header content-type contains json` |
+
+### Raw strings
+An assertion is an `AssertionRule`, and a string converts to one, so an assertion written by hand works too, such as `"response.code = 200"`. See Cronitor's [Monitor API](https://cronitor.io/docs/monitors-api) for the full assertion syntax.
